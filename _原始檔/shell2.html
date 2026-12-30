@@ -1,0 +1,340 @@
+</style>
+</head>
+<body>
+<script>
+if (__needModern) {
+  document.write(
+    '<div style="margin:0;padding:22px 26px;background:#fff3cd;border-bottom:3px solid #c0392b;' +
+    'font-family:\'Microsoft JhengHei\',sans-serif;color:#2b2620;line-height:1.9;font-size:15px">' +
+    '<div style="font-size:19px;font-weight:bold;color:#c0392b;margin-bottom:8px">' +
+    '這個瀏覽器開不了本頁,請改用 Microsoft Edge 或 Chrome</div>' +
+    '你目前是用 <b>Internet Explorer</b>(或其他舊版瀏覽器)開啟。IE 已停止支援,不支援本頁使用的排版與程式語法,' +
+    '因此內容無法顯示。<br><br>' +
+    '<b>開啟方式(兩種都可以)</b><br>' +
+    '1. 在檔案上按<b>滑鼠右鍵</b> → <b>開啟檔案</b> → 選 <b>Microsoft Edge</b> 或 <b>Google Chrome</b>。<br>' +
+    '2. 一勞永逸:右鍵 → <b>開啟檔案</b> → <b>選擇其他應用程式</b> → 選 Edge/Chrome → 勾選<b>「一律使用此應用程式開啟 .html 檔案」</b>。' +
+    '</div>');
+}
+</script>
+<div id="prog"></div>
+<div id="scrim"></div>
+<button id="fab" title="回到頂端" aria-label="回到頂端">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="help" role="dialog" aria-modal="true" aria-label="操作說明">
+  <div class="box">
+    <h3>操作說明</h3>
+    <ol class="hpS">
+      <li><b>複習</b>打開總覽,亮起來的那一格就是現在該按的。先按「1 複習」。背過的題目會照記住的程度,隔 1、3、7、14、30 天再出現;答不出來的明天再出。</li>
+      <li><b>讀背</b>按「2 繼續讀背」,一次一段:先看條文,按空白鍵遮起來,想好再按空白鍵看答案,最後按 1 記得或 2 不熟,就自動接下一段。隨時可以離開,下次從同一段接下去;前面的章背過的相同段落可以整批跳過。</li>
+      <li><b>再練不熟的</b>按過「不熟」、還沒答對的,集中再練一次。填了考試日期,會自動算每天要背幾段。</li>
+      <li><b>下一步</b>背完按最大的按鈕,會接著背剩下的題目,或直接帶你去下一步,不用回總覽。</li>
+    </ol>
+    <p class="hpN">題目全部取自條文原文,只把數值遮住,不另外編題。紀錄只存在這台裝置的瀏覽器。</p>
+    <details><summary>顏色代表什麼</summary><ul>
+      <li><b>灰</b>:怎麼查(檢查方法、測試方法)。</li>
+      <li><b>綠</b>:怎樣算合格(判定方法、判定要領)。條文裡的綠字就是合格的標準,背這幾個字就對了。</li>
+      <li><b>黃底黑字</b>:要記的數字。「十八公斤以上者」這種是條件,只加粗、不加黃底。</li>
+      <li><b>橘</b>:注意事項;條文裡的橘字是「但…」的例外。</li>
+      <li><b>紅</b>:不合格、不熟、兩本寫得不一樣。</li>
+      <li><b>藍、藍綠</b>:你在哪一本。藍是檢修基準,藍綠是測試報告書;按鈕也用這個顏色。</li>
+    </ul></details>
+    <details><summary>背大綱:每一大項有哪些項目</summary><ul>
+      <li><b>用途</b>:先記住整章的架構,再背每一項的內容。題目像「外觀檢查,有哪些項目?」,答案是條文原來的標題,照原來的順序。</li>
+      <li><b>怎麼背</b>:第一次先看一遍,按空白鍵遮起來,自己先說一遍,再一項一項對;背過的下次直接從遮起來開始。</li>
+      <li><b>看條文</b>:翻開的項目點一下,就看那一段的檢查方法與判定;關掉會回到這張大綱。</li>
+      <li><b>從哪裡開始</b>:總覽「單獨練習」的「背大綱」一次 6 張;章首的「背大綱」只背這一章;讀背走完一章時,最後也會接大綱。背過的一樣排進「1 複習」。</li>
+    </ul></details>
+    <details><summary>紀錄:存成檔案,換手機或電腦接著背</summary><ul>
+      <li><b>存成檔案</b>:總覽「讀書」最下面的「設定與紀錄」點開就有。兩本的讀背、複習、大綱,還有查核、收藏、考試日期,都在同一個檔案裡,會存到「下載」資料夾。</li>
+      <li><b>載入檔案</b>:在另一台打開易讀版,按「載入檔案」選那個檔。會合併:同一題兩邊都背過,留日期比較晚的那次;這台原有的不會少,按錯可以復原。</li>
+      <li><b>為什麼要存</b>:紀錄只存在這台裝置的瀏覽器,清除瀏覽資料就會不見;隔一段時間存一次比較保險。</li>
+    </ul></details>
+    <details><summary>兩本書:檢修基準、測試報告書</summary><ul>
+      <li><b>換書</b>:左上角(手機在總覽上方或 ☰ 裡)選「檢修基準」或「測試報告書」,兩本各自記住讀到哪裡。藍色是檢修基準,藍綠色是測試報告書。</li>
+      <li><b>各算各的</b>:條文、搜尋、背誦、查核紀錄都分開,背測試報告書不會影響檢修基準的進度與複習。</li>
+      <li><b>互相對照</b>:兩本都有的設備,章首按「⇄」可跳到另一本;左邊「兩本的數字對照」把各章的數字放在一起,先列兩本寫得不一樣的,點數字就看原文。</li>
+      <li><b>不一樣的地方</b>:條文下面有虛線框的「⇄」,寫的是另一本的數字,點一下就到那一條。</li>
+      <li><b>〃 同上一項</b>:測試方法和上一項一模一樣,點一下看全文。</li>
+      <li><b>測試報告書也能讀背</b>:同樣照總覽 1 → 2 → 3 按。一段有好幾個測試項目,只有其中幾項不會時,看完答案在那幾項按「不熟」,其他就算記得。考試日期兩本共用,每天要背幾段各算各的。</li>
+      <li><b>測試報告書有 28 章</b>:左邊點章名換章,再按一次「測試報告書」回總覽。</li>
+      <li><b>少背重複的</b>:很多章的條文一模一樣,會標「同第二章」。記過一次,別章就算記得;章首按「只看前面沒出現過的」就只留新的。</li>
+      <li><b>搜尋</b>:在測試報告書裡找字,會一次找完全部的章;一樣的條文只列一次,並寫出還在哪幾章。</li>
+    </ul></details>
+    <details><summary>背判定時</summary><ul>
+      <li><b>題目</b>:每一段「判定方法」是一張卡,共 834 段。題目先寫清楚在檢查什麼,旁邊附上「怎麼查」(檢查方法原文),再把判定原文裡的合格標準挖成空格讓你填。</li>
+      <li><b>怎麼想</b>:先看怎麼查、在查有沒有什麼問題,合格標準通常就是「沒有那些問題」或「達到某個數值」。填不出來按「給首字」。</li>
+      <li><b>加難度</b>:填空都會了,按「整句遮住(較難)」改成整句自己說;再按一次換回填空,會記住你的選擇。</li>
+      <li><b>作答</b>:點空格只看那一格,或按空白鍵一條一條看答案;看完再按「✓ 記得」或「✗ 不熟」;與背數值一起排進總覽的「1 複習」。</li>
+      <li><b>邊讀邊背</b>:工具列「遮答案」按到「遮:判定」,條文中的判定方法會先模糊;看著左邊的檢查方法想一想,點一下判定方法顯示,下面可直接按「✓ 記得 / ✗ 不熟」,記錄和背判定是同一份。再按一次回到不遮。</li>
+      <li><b>左邊的目錄</b>:章名右邊的數字是讀背到第幾段,像「9/26」;有不熟的改寫紅色「不熟 N」,整章背完寫「✓」。</li>
+      <li><b>逐條翻</b>:判定方法有 A、B、C… 好幾條時,每按一次空白鍵(或「看這一條答案」)只翻開目前框起來的那一條,想一條對一條;急著看可按「全部翻開」。</li>
+      <li><b>不熟清單</b>:總覽「單獨練習」那一排的「不熟清單」把所有不熟的判定、數值依章列出(附原文),可遮答案自我測驗、整份再練或列印帶著看。</li>
+      <li><b>從哪裡開始</b>:只想背判定時,按總覽的「背判定」依條文順序一次 10 段;某一章可按章首或查核結束畫面的「背判定」。</li>
+    </ul></details>
+    <details><summary>背數值時</summary><ul>
+      <li><b>作答</b>:點一個空格只看那一格;「看答案」全部顯示,再按「✓ 記得」或「✗ 不熟」。鍵盤:空白鍵看答案、1 記得、2 不熟、← 上一題、→ 跳過。</li>
+      <li><b>出題順序</b>:章首的「背數值」依條文順序,一次 10 題,只出還沒記住的;都記住了就全部再出一次。總覽的「背數值」一次 20 題,先出還沒背過的。</li>
+      <li><b>今天的紀錄</b>:總覽「讀書」的「今天新背」寫今天背了幾段、每天該背幾段;每天都有念,標題旁會寫「連續 N 天」。</li>
+      <li><b>看上下文</b>:看完答案可按「看條文」跳到原處,再按提示的「回到題目」接著練。</li>
+      <li><b>答案含「以上/以下」</b>:空格包含數值後面的以上、以下、以內、未滿,這也要一起記。</li>
+      <li><b>練完</b>:會列出不熟的題目並標出答案,可「再練這幾題」或接著練下一章。</li>
+      <li><b>重設</b>:總覽「讀書」最下面點開「設定與紀錄」,按「重設」;按錯可復原。</li>
+    </ul></details>
+    <details><summary>現場查核:逐條判定(也可用來背判定基準)</summary><ol>
+      <li><b>選設備</b>:設備總覽按「1 選設備」,勾這次要查的,可順便看要帶的器材。</li>
+      <li><b>逐頁查核</b>:有問題的條文按 ✗,其餘按最下方大按鈕一次記為合格。</li>
+      <li><b>複查不合格</b>:改善後逐條按「✓ 已改善」。</li>
+      <li><b>查核報告</b>:列印、存 PDF,或複製文字。</li>
+    </ol><p class="hpN">查核紀錄僅供現場自我核對,不取代法定檢查表。</p></details>
+    <details><summary>現場查核:查核時</summary><ul>
+      <li><b>用查核來背</b>:查核畫面上方「遮答案」按一次只遮判定裡的數值,再按一次整條判定都遮住,第三次恢復顯示。先看檢查方法想一想,再點一下那一條(或按空白鍵)看答案;按 ✓ ✗ 也會顯示。本章查完可直接「背數值」。</li>
+      <li><b>按錯了</b>:按「復原」;或再按一次同一顆 ✓ ✗ 取消。</li>
+      <li><b>現場沒有這個構造</b>(例如採幫浦方式就沒有重力水箱):按標題右邊「現場無此項」,可選只有這一段或整個大項;單獨一條按「無」。算已處理、不算合格,報告另外列出。</li>
+      <li><b>不合格備註</b>:按 ✗ 後直接輸入,或點下面的用語(取自該條條文所列的缺失)。</li>
+      <li><b>實測值</b>:要量測或讀表的條文下方有欄位,填了會列在報告;合不合格仍由你判定。</li>
+      <li><b>不照順序查</b>:左側目錄(手機按「☰ 目錄」)點哪段就到哪段。</li>
+      <li><b>只想看判定條文</b>:按「怎麼查 ▾ 收起」,會記住你的選擇。</li>
+      <li><b>中途離開</b>:自動儲存。頁面不小心關掉,下次開啟會直接接回那一頁。</li>
+      <li><b>只查一種設備</b>:按總覽那一章右邊的「查核」。正在讀條文時,按上方(手機在最下面)的「查核」會從目前這一段開始查。</li>
+      <li><b>邊讀邊記</b>:章首「條文旁 ✓✗」打開後,可直接在條文旁按。</li>
+    </ul></details>
+    <details><summary>現場查核:報告與紀錄</summary><ul>
+      <li><b>從報告修改</b>:點任一條會打開該條的查核畫面,按「← 改好了,回清單」回到報告原處。</li>
+      <li><b>手機查、電腦印</b>:手機按「存成檔案」,用 LINE 或電子郵件傳到電腦,再到電腦按「載入檔案」。查核的 ✓✗ 兩邊都有時,以載入的為準。</li>
+      <li><b>查下一處</b>:印好報告後按「清除,重新開始」;按錯可「復原」,或在總覽找回最近一次清除的紀錄。</li>
+    </ul></details>
+    <details><summary>找條文</summary><ul>
+      <li><b>一次只看一頁</b>:總覽、每一章、重點數值速查各是一頁;點左邊的目錄或總覽那一章的名字就換過去,最上面的「總覽」可以回來。</li>
+      <li><b>搜尋</b>:電腦在左上角(手機在總覽最上面,或按 ⌕)。可以找設備,也會列出相符的條文。不分全形半形、大小寫與空格。</li>
+      <li><b>回到剛才的地方</b>:跳到別處後,左下角會出現「返回」,可連按一步步退回。</li>
+      <li><b>「表 X-X」</b>:點有虛線的字會直接跳出該表,關閉後仍在原處;「圖 X-X」則跳到所在位置。</li>
+      <li><b>表 13-1、13-2</b>:指到(手機點一下)任一格,該列與該欄會一起標亮,下方顯示「場所 › 欄位 = 記號」。</li>
+      <li><b>收藏</b>:卡片右上角 ☆ 收起來,上方「更多」的「我的收藏」一點就到。</li>
+    </ul></details>
+    <details><summary>閱讀、複製與列印</summary><ul>
+      <li><b>只看</b>:上方「更多」可只留檢查方法、判定方法或注意事項;篩選中上方會出現一個標籤,按一下就恢復全部。</li>
+      <li><b>目前位置</b>:上方顯示「總覽 › 章 › 大項 › 細項」,點任一層就到那裡。</li>
+      <li><b>左右對照</b>:螢幕夠寬時檢查方法在左、判定方法在右,同一個部位排在同一列;名稱對不上的條文照原來的編號往下排。手機一律上下排列。不想並排,可在「更多」關掉。</li>
+      <li><b>黃底數值</b>:條文中的規定值以底色標出,文字未更動。</li>
+      <li><b>複製</b>:卡片右上角「複製」會連同所屬章節一起複製。</li>
+      <li><b>列印</b>:在某一章按左側「列印」,可選只印本章或全部。</li>
+      <li><b>接著讀</b>:下次開啟時,總覽有「上次看的條文」。</li>
+      <li><b>上一頁</b>:瀏覽器、滑鼠側鍵、手機的返回鍵都可以用,會退回剛才那一頁,或關掉開著的視窗。</li>
+    </ul></details>
+    <details class="hpK"><summary>鍵盤快捷鍵</summary><table>
+      <tr><td><kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>搜尋</td></tr>
+      <tr><td><kbd>Q</kbd></td><td>背畫面上這一段;在總覽則做現在該做的那一步</td></tr>
+      <tr><td><kbd>H</kbd></td><td>切換遮答案:不遮 → 遮數值 → 遮判定方法</td></tr>
+      <tr><td><kbd>G</kbd></td><td>(現場查核開啟時)從這裡開始逐頁查核(Enter 其餘合格並到下一頁、↑↓ 選條、1 合格、2 不合格、3 無此項、← → 換頁)</td></tr>
+      <tr><td><kbd>C</kbd></td><td>(現場查核開啟時)條文旁顯示/隱藏 ✓ ✗</td></tr>
+      <tr><td><kbd>B</kbd></td><td>返回跳轉前的位置</td></tr>
+      <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>上一章/下一章</td></tr>
+      <tr><td><kbd>0</kbd> ~ <kbd>3</kbd></td><td>只看:全部/檢查方法/判定方法/注意事項</td></tr>
+      <tr><td><kbd>O</kbd></td><td>本章大綱(寬螢幕固定顯示於右側)</td></tr>
+      <tr><td><kbd>F</kbd></td><td>我的收藏</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>清除搜尋、取消篩選、關閉視窗</td></tr>
+      <tr><td><kbd>?</kbd></td><td>開啟本說明</td></tr>
+    </table></details>
+    <button type="button" id="helpClose">知道了</button>
+  </div>
+</div>
+<aside id="outline" aria-label="本章大綱"></aside>
+<div id="guide" class="dlg" role="dialog" aria-modal="true" aria-label="逐頁查核">
+  <div class="box">
+    <div class="gHead"><b class="gTitle"></b><span class="gCount"></span><button type="button" class="gMk" aria-pressed="false"><span>遮答案</span></button><button type="button" class="gRb" data-a="rail" aria-expanded="false" title="看本章全部段落,點一下直接前往">☰ 目錄</button><button type="button" data-a="close" title="離開查核(Esc),進度會自動儲存">✕ 離開</button></div>
+    <div class="gBar"><i></i></div>
+    <div class="gSteps"></div>
+    <div class="gMid"><nav class="gRail" aria-label="本章目錄,點一下可直接前往"></nav><div class="gBody"></div></div>
+    <div class="gUndo" hidden><span></span><button type="button" data-a="undo">復原</button></div>
+    <div class="gAct">
+      <button type="button" data-a="prev">← 上一頁</button>
+      <button type="button" class="gPass" data-a="pass"></button>
+      <button type="button" data-a="skip">先跳過 →</button>
+      <span class="gKeys">鍵盤:Enter 其餘合格並到下一頁 · ↑↓ 選條 · 1 合格 · 2 不合格 · 3 無此項 · ← → 換頁 · Esc 離開</span>
+    </div>
+  </div>
+</div>
+<div id="pick" class="dlg" role="dialog" aria-modal="true" aria-label="選擇這次要查的設備">
+  <div class="box">
+    <div class="fvHead"><h3>這次要查哪些設備?</h3><button type="button" data-a="close">關閉</button></div>
+    <p class="pcSub">勾選後會照章次一種接一種查,查完自動帶到下一種。之後隨時可以增減。</p>
+    <div class="pcBody"></div>
+    <div class="pcFoot"><button type="button" class="kt" data-a="kit">先看要帶的器材</button><button type="button" class="pri" data-a="go"></button></div>
+  </div>
+</div>
+<div id="kit" class="dlg" role="dialog" aria-modal="true" aria-label="要帶的器材">
+  <div class="box">
+    <div class="fvHead"><h3>要帶的器材</h3><span class="reSum"></span><button type="button" data-a="close">關閉</button></div>
+    <p class="pcSub">從選定設備的條文整理出來,條文沒寫到的工具不會列出。有些是擇一使用(例如台秤或液面計),點設備名稱可看原文。</p>
+    <div class="kbBody"></div>
+    <div class="pcFoot"><button type="button" class="pri" data-a="go">開始查核</button></div>
+  </div>
+</div>
+<div id="peek" class="dlg" role="dialog" aria-modal="true" aria-label="表格速覽">
+  <div class="box">
+    <div class="fvHead"><h3></h3><span class="pkBtns"><button type="button" data-a="go">前往表格所在處</button><button type="button" data-a="close" class="pri">關閉</button></span></div>
+    <div class="pkWhere"></div>
+    <div class="pkBody"></div>
+  </div>
+</div>
+<div id="fav" class="dlg" role="dialog" aria-modal="true" aria-label="我的收藏">
+  <div class="box">
+    <div class="fvHead"><h3>我的收藏</h3><button type="button" data-a="close">關閉</button></div>
+    <div class="fvBody"></div>
+  </div>
+</div>
+<div id="recheck" class="dlg" role="dialog" aria-modal="true" aria-label="複查不合格項目">
+  <div class="box">
+    <div class="fvHead"><h3>複查不合格項目</h3><span class="reSum"></span><button type="button" data-a="rep">查核報告</button><button type="button" data-a="close">關閉</button></div>
+    <p class="pcSub">改善後逐條確認,按「✓ 已改善」就改記為合格;原來的不合格備註與改善日期會留在報告裡。</p>
+    <div class="reBody"></div>
+  </div>
+</div>
+<div id="quiz" class="dlg" role="dialog" aria-modal="true" aria-label="背誦">
+  <div class="box">
+    <div class="qzTop"><b class="qzT"></b><span class="qzN"></span><button type="button" data-a="close">關閉</button></div>
+    <div class="qzBar"><i></i></div>
+    <div class="qzBody"></div>
+    <div class="qzAct"></div>
+    <div class="qzKey">鍵盤:空白鍵 看答案(判定有多條時逐條翻) · 1 記得 · 2 不熟 · ← 上一題 · → 跳過 · Esc 關閉</div>
+  </div>
+</div>
+<div id="learn" class="dlg" role="dialog" aria-modal="true" aria-label="讀背">
+  <div class="box">
+    <div class="lnTop"><b class="lnT"></b><span class="lnN1"></span><span class="lnG1"></span><button type="button" class="lnRb" data-a="rail">段落</button><button type="button" data-a="src">看條文</button><button type="button" data-a="close">離開</button></div>
+    <div class="qzBar lnBar"><i></i></div>
+    <div class="lnMid"><nav class="lnRail" aria-label="本章段落,點一下直接前往"></nav><div class="lnBody"></div></div>
+    <div class="qzAct"></div>
+    <div class="qzKey lnKey"></div>
+  </div>
+</div>
+<div id="weakL" class="dlg" role="dialog" aria-modal="true" aria-label="不熟清單">
+  <div class="box">
+    <div class="qzTop"><b>不熟清單</b><span class="wkN"></span><button type="button" data-a="close">關閉</button></div>
+    <div class="wkTools"><button type="button" class="show" data-a="all">全部再練一次</button><button type="button" data-a="mask">遮答案</button><button type="button" data-a="print">列印</button></div>
+    <div class="wkBody"></div>
+  </div>
+</div>
+<div id="report" class="dlg" role="dialog" aria-modal="true" aria-label="查核報告">
+  <div class="box">
+    <div class="rpTools"><button type="button" class="pri" data-a="print">列印/存成 PDF</button><button type="button" data-a="copy">複製文字</button><button type="button" data-a="exp">存成檔案</button><button type="button" data-a="re">複查不合格</button><button type="button" data-a="clear" title="清除全部查核紀錄,開始下一次查核">開始新查核</button><button type="button" data-a="close">關閉</button></div>
+    <div class="rpBody"></div>
+  </div>
+</div>
+<nav id="side">
+  <div class="brand">
+    <div class="bkN k"><h1>消防安全設備及必要檢修項目檢修基準</h1><div class="src">易讀版 · 114/01/09 修正(115/12 查為最新)</div></div>
+    <div class="bkN t"><b>消防安全設備測試報告書<wbr>測試方法及判定要領</b><div class="src">易讀版 · 109/06/05 修正(115/12 查為最新)</div></div>
+  </div>
+  <div id="searchWrap">
+    <input id="searchBox" type="search" placeholder="找設備或條文(按 / 直接打字)" aria-label="找設備或條文">
+    <div id="searchInfo">輸入 2 個字以上開始搜尋;<kbd>↑</kbd><kbd>↓</kbd> 選擇、<kbd>Enter</kbd> 跳轉、<kbd>Esc</kbd> 清除。</div>
+    <div id="suggest"></div>
+  </div>
+  <div id="results"></div>
+  <div id="toc"></div>
+
+  <div id="viewBar">
+    <button id="btnTheme" title="切換深色/淺色">換深色</button>
+    <span class="sp"></span>
+    <span>字級</span>
+    <button id="btnFontDown" title="縮小">A−</button>
+    <button id="btnFontUp" title="放大">A+</button>
+    <button id="btnPrint" title="列印/存成 PDF">列印</button>
+  </div>
+</nav>
+<main id="main">
+<div id="bar">
+  <button type="button" id="drawerBtn" class="ib" title="目錄與搜尋" aria-label="開啟目錄">☰</button>
+  <button type="button" id="srchBtn" class="ib" title="搜尋全文(快捷鍵 /)" aria-label="搜尋全文">⌕</button>
+  <nav id="crumb" aria-label="目前位置"><a data-go="overview">設備總覽</a></nav>
+  <button type="button" id="fchip" hidden title="取消篩選,顯示全部內容(快捷鍵 0)"></button>
+  <span class="brk"></span>
+  <div class="barA"><button type="button" id="qzBtn" class="ib tb" title="背畫面上這一段,背完自動接下一段(快捷鍵 Q)"><span class="lb">背這段</span></button>
+  <button type="button" id="nvBtn" class="ib tb" aria-pressed="false" title="讀條文時遮住答案:按一下依序切換 不遮 → 遮數值 → 遮判定方法(快捷鍵 H)"><span class="lb">遮答案</span></button>
+  <button type="button" id="ckBtn" class="ib tb"><span class="lb">查核</span></button></div>
+  <div id="chNav">
+    <button type="button" id="prevCh" class="ib" aria-label="上一章">‹</button>
+    <button type="button" id="nextCh" class="ib" aria-label="下一章">›</button>
+  </div>
+  <button type="button" id="moreBtn" class="ib tb" aria-expanded="false" aria-controls="moreM" title="只看檢查/判定、大綱、收藏、左右對照、操作說明"><span class="lb">更多</span></button>
+  <div id="moreM" hidden>
+  <div class="mT" id="moreF">只看哪一種段落</div>
+  <div id="fseg" role="group" aria-label="只看特定段落">
+    <button type="button" data-f="" class="on" title="顯示全部(快捷鍵 0)">全部</button>
+    <button type="button" data-f="kwc" title="只看檢查方法(快捷鍵 1)">檢查<i>方法</i></button>
+    <button type="button" data-f="kwj" title="只看判定方法(快捷鍵 2)">判定<i>方法</i></button>
+    <button type="button" data-f="kwn" title="只看注意事項(快捷鍵 3)">注意<i>事項</i></button>
+  </div>
+  <button type="button" id="olBtn" class="mI" aria-expanded="false">本章大綱<kbd>O</kbd></button>
+  <button type="button" id="favBtn" class="mI">我的收藏<span class="cnt"></span><kbd>F</kbd></button>
+  <button type="button" id="pairBtn" class="mI pairBtn" aria-pressed="true" title="檢查方法在左、判定方法在右,逐項對齊(只改排版,文字不變)">左右對照<i></i></button>
+  <button type="button" id="figBtn" class="mI figSw" aria-pressed="false" title="關:圖都收起,按「看圖」才出現;開:所有的圖直接展開">圖先展開<i></i></button>
+  <button type="button" id="helpBtn" class="mI">操作說明與快捷鍵<kbd>?</kbd></button>
+  </div>
+</div>
+<section id="overview"></section>
+
+<!-- ═══ 使用說明 ═══ -->
+<section class="chap metaCard" id="meta">
+  <div class="chapHead" onclick="togChap(this)"><h2>這份資料怎麼整理的</h2></div>
+  <div class="chapBody">
+    <ul>
+
+      <li><b>輔助功能(非原文):</b>各章開頭的「本章重點數值」整理自該章原文,僅供速查;查核的 ✓/✗ 紀錄只存在本機瀏覽器,僅供現場自我核對,<b>不取代法定檢查表</b>。</li>
+      <li><b>內容來源:</b>內政部 <b>114 年 1 月 9 日修正</b>(內授消字第1131606634號)之「消防安全設備及必要檢修項目檢修基準」全文。這次修正的是第一、九、十三、十七、十九、二十七章;115 年 12 月 25 日到消防署法令查詢系統查過,仍是最新版。全文共 27 章及第二十四章之一,合計 28 章。<b>全文文字完整收錄、未刪節</b>;本頁僅重新排版,不變更任何條文文字。正式引用請以原公報 PDF 為準。</li>
+      <li><b>層級標示:</b>原文層級「一、→(一)→1、→(1)→A.→(A)→a.→(a)」以縮排區分;<span class="kwchip kw-chk">檢查方法</span> <span class="kwchip kw-jud">判定方法</span> <span class="kwchip kw-note">注意事項</span> 三種段落以顏色標示。電腦上檢查方法在左、判定方法在右;兩邊長短差太多,或有寬表格時,改成上下排。</li>
+      <li><b>和前面一樣的條文:</b>28 章裡有很多段落是重複的。編號旁標「同第十章」的,和那一章一字不差,或只差「之、的、等」這類虛字;標「差幾個字」的,點一下就把兩章並排,紅線是不一樣的字。章首按「只看不一樣的」,重複的會收成一行。背誦時重複的段落只出一次,背過就算。比對的是文字(標點、圖表編號不計),由程式逐字比出來,條文本身沒有更動。</li>
+      <li><b>同類比一比:</b>「重點數值速查」把各章的放水壓力、放水量、音量、時間等放在一起比;每一列都可以點回條文。分類與名稱是整理時加的,數字照原文。</li>
+      <li><b>圖示:</b>原 PDF 有圖號的 48 張圖,以及表 18-1、18-3、18-4 和第十四章標示燈的附圖,都照原樣裁下放在條文旁,平常收起;按「看圖」展開,再按「收起」。點條文裡的「圖 2-1」會直接跳出那張圖;點圖可以放大。想全部展開,到「更多」打開「圖先展開」。第七章兩個附表裡的圖沒有收,請看原 PDF。</li>
+      <li><b>章末檢查表(附件)已略去:</b>各章末的「○○設備檢查表」是供填寫的格線表單,轉成文字後欄位必定錯位、讀了反而更亂,故本頁一律<b>不呈現</b>,僅在該章結尾標註一行提示。填表請使用原 PDF 或紙本。</li>
+      <li><b>內文表格已重排:</b>條文中的「表 X-X」原為格線表格,轉成文字後欄位會錯位。凡能由原文明確判讀對應關係者,均已<b>重排為真正的表格</b>,欄列文字一字未改。表名旁沒有標記的,原文欄列對應明確;標 <span class="mode m-read">重排(判讀)</span> 的,原版面錯位,是依表內數列順序或他表對應關係判讀後重排,建議對照原始 PDF;標 
+        <span class="mode m-raw">請看原始 PDF</span>版面無法正確轉成文字者(表 1-1、表 1-2 及第七章兩個附表),<b>不作臆測</b>,本頁只留表名、不呈現內容,請直接對照原始 PDF。</li>
+      <li><b>編號遺失:</b>部分章節(如第七~十二章、第二十~二十六章)之節編號「(二)(三)…」「A.」等在 PDF 文字層即缺漏,本頁以沒有編號的標題呈現該節名稱,<b>不自行補號</b>,以免與原文不符。</li>
+      <li><b>字元處理(不影響文義):</b>①數學斜體字 𝐷、𝑃 擷取為亂碼,已還原為 D、P(放水量公式 Q=0.653D²√P、Q=K√P);②原 PDF 有 202 處使用 Unicode「相容表意文字」區的特殊碼位(<b>路、說、亮、良、量、連、劣、裂、鈴、例、淋、度</b>共 12 字),字形與一般字完全相同但編碼不同,會導致<b>搜尋「水量」「連結」「照度」等詞完全找不到</b>,已統一正規化為標準碼位(字未改變);③「30oC」為原文「30°C」之擷取誤植,維持原樣呈現;其餘原文誤植(如「容昜」「撰取」)一律照錄。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 重點數值速查 ═══ -->
+<section class="chap qCard" id="quick">
+  <div class="chapHead" onclick="togChap(this)"><span class="no">速查</span><h2>重點數值速查(整理自本文,點章名可跳轉)</h2><span class="arrow">▶</span></div>
+  <div class="chapBody">
+    <table class="qt">
+      <tr><th>章</th><th>重點</th></tr>
+      <tr><td><a href="#" data-jump="1">1 滅火器</a></td><td>性能檢查頻率:化學泡沫<b>每年 1 次</b>、其餘<b>每 3 年 1 次</b>。製造逾 <b>10 年</b>或無法辨識日期之水/機械泡沫/乾粉滅火器,非經水壓測試合格應<b>報廢</b>。CO₂、海龍失重逾 <b>10%</b> 或壓力表逾綠色範圍即更新。檢修環顏色:110 紅、111 橙、112 黃、113 綠、114 藍,依年度循環。充填後噴射性能須達藥劑量 <b>90%</b>(使用期限內 <b>80%</b>)以上。</td></tr>
+      <tr><td><a href="#" data-jump="2">2 室內消防栓</a></td><td>放水壓力 <b>1.7~7 kgf/cm²</b>(公共危險物品顯著滅火困難場所 3.5~7);放水量第一種 <b>130 L/min</b>、第二種 <b>80 L/min</b>(顯著滅火困難 260)。水帶逾 10 年:<b>7 kgf/cm² 水壓 5 分鐘</b>(合格未達 3 年免)。Q=0.653D²√P。</td></tr>
+      <tr><td><a href="#" data-jump="3">3 室外消防栓</a></td><td>放水壓力 <b>2.5~6 kgf/cm²</b>(顯著滅火困難、爆竹煙火場所 3.5 以上);放水量 <b>350 L/min</b>(前述場所 450)。水帶箱:63mm×20m 水帶 2 條+直線噴霧兩用瞄子+閥型開關。水帶水壓試驗 <b>6 kgf/cm²</b>。</td></tr>
+      <tr><td><a href="#" data-jump="4">4 自動撒水</a></td><td>末端查驗閥放水壓力 <b>1~10 kgf/cm²</b>;補助撒水栓 <b>2.5~10 kgf/cm²</b>、<b>60 L/min</b> 以上。呼水槽減水至一半:自動給水+警報。</td></tr>
+      <tr><td><a href="#" data-jump="5">5 水道連結型</a></td><td>放水壓力 <b>0.5~10 kgf/cm²</b>;增壓供水裝置(限有裝設者)應能確實啟動。</td></tr>
+      <tr><td><a href="#" data-jump="6">6 水霧</a></td><td>放射壓力、放射量依設計值及放射曲線;另檢查排水設備(排水溝、境界堤、滅火坑油水分離)。</td></tr>
+      <tr><td><a href="#" data-jump="7">7 泡沫</a></td><td>發泡倍率 <b>5 倍以上</b>;混合比率=設計稀釋容量濃度(糖度計/比色計法);每次選 <b>20% 以上</b>放射區域逐區試驗;附「發泡倍率及 25% 還原時間測定方法」。水帶試驗 7 kgf/cm²。</td></tr>
+      <tr><td><a href="#" data-jump="8">8 乾粉</a></td><td>遲延裝置 <b>20 秒以上</b>;音響警報 1m 處 <b>90dB</b> 以上;加壓用氮氣 <b>40 L/kg</b>(35℃)、CO₂ 20g/kg+清洗 20g/kg;藥劑顏色:一種白/淡藍、二種紫、三種粉紅、四種灰;溫度>40℃或濕度>60% 暫停檢查;放射試驗氣量 <b>10%</b> 以上;移動式皮管 20m 以上。</td></tr>
+      <tr><td><a href="#" data-jump="9">9 簡易自動</a></td><td>蓄壓式藥劑量與標示差 <b>≦3%</b>;加壓用氣體容器總重量比標示不少於 14.2g;綜合檢查確認<b>瓦斯遮斷閥</b>動作、移報受信總機。</td></tr>
+      <tr><td><a href="#" data-jump="10">10 海龍</a></td><td>蓄壓式藥劑量差 <b>≦10%</b>;鈷 60 液面計約 <b>3 年</b>有效;綜合檢查依 10 年抽樣分配表;試驗氣量=藥劑量 10%,每 kg 核算:2402→9L、1211→15L、1301→16L。</td></tr>
+      <tr><td><a href="#" data-jump="11">11 惰性氣體</a></td><td>CO₂ 充填比 <b>1.5 以上</b>;低壓式壓力:37 破壞板/25 安全閥/23 升壓警報/22 冷凍啟動/21 停止/19 降壓警報(kgf/cm²);每 kg 核算:CO₂ 55L、N₂/IG-55/IG-541 100L;每次最多放 5 支;低壓式 10% 或 40L 氮氣 5 瓶。</td></tr>
+      <tr><td><a href="#" data-jump="12">12 鹵化烴</a></td><td>藥劑量差 <b>≦10%</b>;遲延裝置 <b>20 秒以上</b>;音響警報 1m 處 <b>90dB</b> 以上;每 kg 核算:HFC-23→<b>34L</b>、HFC-227ea→<b>14L</b>,每次最多 5 支。</td></tr>
+      <tr><td><a href="#" data-jump="13">13 火警自動警報</a></td><td>受信機前留 <b>1m</b> 空間。動作時間:差動/離子/光電 1 種 <b>30 秒</b>、定溫特種 40/1 種 60/2 種 120 秒、3 種 90 秒。定溫非再用型抽檢:~10 具 1、~50 具 2、~100 具 4、101+ 具 7。地區音響 <b>90dB</b>(85.6.30 前建照 85dB)。分區鳴動:5 層以上且 >3000m²。同時動作:任意 5 回路。</td></tr>
+      <tr><td><a href="#" data-jump="14">14 緊急廣播</a></td><td>揚聲器音壓:<b>L 級 92、M 級 87、S 級 84 dB</b> 以上;分區鳴動同火警;音量調整器任意位置均應能緊急廣播;回路短路不得影響其他回路。</td></tr>
+      <tr><td><a href="#" data-jump="15">15 瓦斯漏氣</a></td><td>檢知器動作至受信總機 <b>60 秒內</b>(經中繼器扣 5 秒、無確認燈法扣 20 秒);檢知區域警報 <b>70dB</b> 以上;比重<1:距 8m 內、天花板下 30cm;比重>1:距 4m 內、地板上 30cm;距出風口 1.5m 以上。</td></tr>
+      <tr><td><a href="#" data-jump="16">16 一一九通報</a></td><td>手動/連動啟動送出蓄積語音;通話中應能<b>強制切斷優先通報</b>;蓄積語音送出後開放 20 秒回撥;應能自動再撥號。</td></tr>
+      <tr><td><a href="#" data-jump="17">17 標示設備</a></td><td>出口標示燈/避難方向指示燈:光源無熄燈閃爍;信號裝置(閃滅、音聲引導、減光、消燈)功能正常;切斷常用電源應即時切換緊急電源亮燈。</td></tr>
+      <tr><td><a href="#" data-jump="18">18 避難器具</a></td><td>開口部下端距地板 <b>150cm 以下</b>;緩降機下降速度平均 <b>80~100 cm/s</b>、最大 150cm/s;電線應距下降空間 1.2m 以上;操作面積/開口部/下降空間/下降空地依表 18-1~18-4;螺帽轉矩 M10:150-250 kg-cm。</td></tr>
+      <tr><td><a href="#" data-jump="19">19 緊急照明</a></td><td>照度:地下建築物地下通道 <b>10 lux</b>、其他場所 <b>2 lux</b> 以上;緊急電源容量 <b>30 分鐘</b>以上;容量檢查數量依總樓地板面積(1000m² 以下 5 個起)。</td></tr>
+      <tr><td><a href="#" data-jump="20">20 連結送水管</a></td><td>水帶逾 10 年:7 kgf/cm²×5 分鐘;中繼幫浦:遠隔啟動、全閉壓力應符合性能曲線;中繼水箱減水至 1/2 前警報。</td></tr>
+      <tr><td><a href="#" data-jump="21">21 消防專用蓄水池</a></td><td>消防車應能接近至 <b>2m 以內</b>;採水口附近設紅色啟動表示燈(防災中心遙控+通話裝置者除外);綜合檢查於<b>全部採水口</b>放水試驗。</td></tr>
+      <tr><td><a href="#" data-jump="22">22 排煙</a></td><td>探測器動作應連動排煙機啟動;防煙壁不得有縫隙;防火閘門開關順暢;綜合檢查確認運轉電流、回轉方向。</td></tr>
+      <tr><td><a href="#" data-jump="23">23 緊急電源插座</a></td><td>單相 110V:額定 <b>150V/15A</b>;三相 220V:額定 <b>250V/30A</b>(接地型);三相之回轉相位應為正回轉(右向)。</td></tr>
+      <tr><td><a href="#" data-jump="24">24 無線電通信輔助</a></td><td>端子應有<b>無反射終端電阻器</b>及護蓋;增幅器設於防災中心等常人駐守處;洩波同軸電纜防濕、耐熱保護。</td></tr>
+      <tr><td><a href="#" data-jump="24-1">24-1 防災監控</a></td><td>綜合操作裝置:表示(表1)、警報(表2)、操作(表3)性能逐項確認;運用管理支援性能(模擬/導引/履歷/自我診斷)不得影響主要性能。</td></tr>
+      <tr><td><a href="#" data-jump="25">25 冷卻撒水</a></td><td>放射量:公共危險物品室外儲槽 <b>2 L/min·m²</b> 以上;可燃性高壓氣體場所等 <b>5 L/min·m²</b>(具規定隔熱被覆者 2.5)以上;啟動後 <b>5 分鐘內</b>有效撒水,加壓送水裝置距撒水區域 500m 以下;Q=K√P。</td></tr>
+      <tr><td><a href="#" data-jump="26">26 射水設備</a></td><td>放水壓力 <b>3.5 kgf/cm² 以上</b>、每具 <b>450 L/min</b> 以上;超過 2 具時選最遠最高 2 具;水帶試驗 6 kgf/cm²。</td></tr>
+      <tr><td><a href="#" data-jump="27">27 配線</a></td><td>絕緣電阻:對地電壓 150V 以下 <b>0.1MΩ</b>、300V 以下其他 0.2、逾 300V 0.4、3000V 高壓 3、6000V 高壓 6MΩ 以上;耐燃配線:金屬導線管槽埋設混凝土 <b>20mm</b> 以上(耐燃電纜、MI 電纜得直接敷設)。</td></tr>
+    </table>
+    <div class="small">※ 本表為方便速查之整理,數值均出自各章原文;施作與申報仍請以各章全文及原公報為準。</div>
+  </div>
+</section>
+
+<div id="chapters"></div>
+</main>
+<script type="text/plain" id="raw">
